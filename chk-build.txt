@@ -1,0 +1,21 @@
+
+> braincode@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 55 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   8.16 kB │ gzip:  2.60 kB
+dist/assets/index-BY7AOajw.css   42.21 kB │ gzip:  9.81 kB
+dist/assets/index-DkHjVWhA.js   251.50 kB │ gzip: 74.89 kB
+
+[32m✓ built in 4.25s[39m
+[33m[33m[PLUGIN_TIMINGS] [0mJavaScript callbacks ran for 4.1s of this 4.2s build (96%).
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin vite:css-post renderChunk (51%, 2.2s, 1 call)
+  - plugin vite:css transform (35%, 1.5s, 1 call)
+Additional callback time came from callbacks under 1s.
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+[39m

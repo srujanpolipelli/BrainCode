@@ -2178,8 +2178,17 @@ html[data-theme='dark'] .ex-card em {
   .site-nav a {
     padding: 14px 18px;
   }
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "main"
+      "side";
+    padding: 14px;
+    gap: 16px;
+  }
   .nav {
-    padding: 12px;
+    display: none;
   }
   .topic {
     padding: 12px 14px;
@@ -2194,6 +2203,25 @@ html[data-theme='dark'] .ex-card em {
   .facts {
     font-size: 0.82rem;
     gap: 10px;
+  }
+  .inputs {
+    padding: 10px 14px;
+  }
+  .field input {
+    min-height: 44px;
+  }
+  .chip-btn {
+    min-height: 36px;
+    padding: 0 12px;
+  }
+  .lab-card {
+    padding: 14px;
+  }
+  .lab-msg {
+    font-size: 0.95rem;
+  }
+  .lab-hint {
+    font-size: 0.82rem;
   }
   .stage-card {
     padding: 12px;
@@ -2291,6 +2319,12 @@ html[data-theme='dark'] .ex-card em {
   }
   .site-footer {
     padding: 32px 16px;
+  }
+  .ex-grid {
+    grid-template-columns: 1fr;
+  }
+  .ex-card {
+    padding: 16px;
   }
 }
 
