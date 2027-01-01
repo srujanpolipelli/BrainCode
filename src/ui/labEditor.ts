@@ -1,6 +1,5 @@
 import { highlightJava } from '../core/format';
 
-const LINE_H = 22;
 const MAX_CHARS = 8000;
 
 /**
@@ -72,7 +71,8 @@ export class LabEditor {
     this.errLine = line;
     this.paint();
     if (line !== null) {
-      const top = Math.max(0, line * LINE_H - this.ta.clientHeight / 2);
+      const lineH = parseInt(getComputedStyle(this.ta).lineHeight) || 22;
+      const top = Math.max(0, line * lineH - this.ta.clientHeight / 2);
       this.ta.scrollTop = top;
       this.syncScroll();
     }

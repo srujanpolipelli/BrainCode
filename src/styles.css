@@ -2217,6 +2217,24 @@ html[data-theme='dark'] .ex-card em {
   .lab-card {
     padding: 14px;
   }
+  .editor {
+    height: clamp(280px, 50vh, 400px);
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .ed-gutter {
+    width: 42px;
+  }
+  .ed-gutter > div > div {
+    height: 24px;
+  }
+  .ed-line {
+    height: 24px;
+  }
+  .ed-hl,
+  .ed-ta {
+    padding: 8px 10px;
+  }
   .lab-msg {
     font-size: 0.95rem;
   }
