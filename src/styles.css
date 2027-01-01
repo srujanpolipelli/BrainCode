@@ -2186,6 +2186,15 @@ html[data-theme='dark'] .ex-card em {
       "side";
     padding: 14px;
     gap: 16px;
+    width: 100%;
+  }
+  .main {
+    width: 100%;
+    max-width: 100%;
+  }
+  .side {
+    width: 100%;
+    max-width: 100%;
   }
   .nav {
     display: none;
@@ -2216,11 +2225,14 @@ html[data-theme='dark'] .ex-card em {
   }
   .lab-card {
     padding: 14px;
+    width: 100%;
+    max-width: 100%;
   }
   .editor {
     height: clamp(280px, 50vh, 400px);
     font-size: 15px;
     line-height: 24px;
+    width: 100%;
   }
   .ed-gutter {
     width: 42px;
