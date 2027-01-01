@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" role="img" aria-label="BrainCode">
+  <title>BrainCode</title>
+  <g>
+    <path d="M30 7H22L16 11V16L10 18L7 23V28L4.5 31V37L8 41V46L13 50H18L21.5 54L26 57H30Z" fill="rgba(79,70,229,0.10)" stroke="#1b2240" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M20 30L12 37.5L20 45" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 19H25.5L21.5 15" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 27H27L23 23H19.5" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 42H26.5L23.5 39" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 53H26.5L23 49.5" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="37.5" r="2.5" fill="#06b6d4"/>
+    <circle cx="21.5" cy="15" r="2.5" fill="#ec4899"/>
+    <circle cx="19.5" cy="23" r="2.5" fill="#06b6d4"/>
+    <circle cx="23.5" cy="39" r="2.5" fill="#ec4899"/>
+    <circle cx="23" cy="49.5" r="2.5" fill="#06b6d4"/></g>
+  <g transform="translate(64 0) scale(-1 1)">
+    <path d="M30 7H22L16 11V16L10 18L7 23V28L4.5 31V37L8 41V46L13 50H18L21.5 54L26 57H30Z" fill="rgba(79,70,229,0.10)" stroke="#1b2240" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M20 30L12 37.5L20 45" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 19H25.5L21.5 15" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 27H27L23 23H19.5" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 42H26.5L23.5 39" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 53H26.5L23 49.5" fill="none" stroke="#4f46e5" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="12" cy="37.5" r="2.5" fill="#ec4899"/>
+    <circle cx="21.5" cy="15" r="2.5" fill="#06b6d4"/>
+    <circle cx="19.5" cy="23" r="2.5" fill="#ec4899"/>
+    <circle cx="23.5" cy="39" r="2.5" fill="#06b6d4"/>
+    <circle cx="23" cy="49.5" r="2.5" fill="#ec4899"/></g>
+  <text x="76" y="44" font-family="'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-0.5" fill="#1b2240">Brain<tspan fill="#4f46e5" font-weight="800">Code</tspan></text>
+</svg>

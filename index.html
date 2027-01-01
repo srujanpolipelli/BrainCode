@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-motion="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="BrainCode: watch Java algorithms and data structures run step by step, line by line." />
+    <meta name="color-scheme" content="light dark" />
+    <title>BrainCode - see how code thinks</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#4f46e5" />
+    <script>
+      // Apply the saved theme before first paint so there is no flash.
+      try {
+        var t = localStorage.getItem('bc-theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        var m = localStorage.getItem('bc-motion');
+        if (m === 'off' || (!m && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.dataset.motion = 'off';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="bc-logo" viewBox="0 0 64 64">
+        <defs>
+          <g id="bc-half">
+            <path d="M30 7H22L16 11V16L10 18L7 23V28L4.5 31V37L8 41V46L13 50H18L21.5 54L26 57H30Z" style="fill:var(--logo-tint);stroke:var(--logo-ink);stroke-width:2.6;stroke-linejoin:round" />
+            <g style="fill:none;stroke:var(--logo-trace);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round">
+              <path d="M20 30L12 37.5L20 45" />
+              <path d="M30 19H25.5L21.5 15" />
+              <path d="M30 27H27L23 23H19.5" />
+              <path d="M30 42H26.5L23.5 39" />
+              <path d="M30 53H26.5L23 49.5" />
+            </g>
+            <circle cx="12" cy="37.5" r="2.5" style="fill:var(--n1)" />
+            <circle cx="21.5" cy="15" r="2.5" style="fill:var(--n2)" />
+            <circle cx="19.5" cy="23" r="2.5" style="fill:var(--n1)" />
+            <circle cx="23.5" cy="39" r="2.5" style="fill:var(--n2)" />
+            <circle cx="23" cy="49.5" r="2.5" style="fill:var(--n1)" />
+          </g>
+        </defs>
+        <use href="#bc-half" style="--n1:var(--logo-a);--n2:var(--logo-b)" />
+        <use href="#bc-half" transform="translate(64 0) scale(-1 1)" style="--n1:var(--logo-b);--n2:var(--logo-a)" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#stage">Skip to the visualization</a>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="BrainCode home">
+          <svg class="logo" width="38" height="38" viewBox="0 0 64 64" aria-hidden="true"><use href="#bc-logo" /></svg>
+          <span class="brand-name">Brain<b>Code</b></span>
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+          <a href="#home" data-route="home">Home</a>
+          <a href="#bubble-sort" data-route="lessons" id="lessons-link">Lessons</a>
+          <a href="#lab" data-route="lab">Run Java</a>
+          <a href="#guide" data-route="guide">How to use</a>
+        </nav>
+        <div class="top-actions">
+          <button id="btn-tour" class="btn ghost" type="button" title="A one-minute guided tour">Take the tour</button>
+          <button id="btn-motion" class="btn ghost" type="button" aria-pressed="true" title="Turn animations on or off">Animations: on</button>
+          <button id="btn-theme" class="btn ghost" type="button" title="Switch light or dark theme">Dark mode</button>
+          <button id="menu-btn" class="btn ghost menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <nav class="nav" id="nav" aria-label="Topics"></nav>
+
+        <main class="main">
+          <section class="lesson-head">
+            <div class="lh-text">
+              <h1 id="title"></h1>
+              <p id="summary"></p>
+            </div>
+            <div class="facts" id="facts"></div>
+          </section>
+
+          <form class="inputs" id="inputs" autocomplete="off"></form>
+
+          <section class="lab-card" id="lab-card" hidden>
+            <div id="lab-editor"></div>
+            <p class="lab-msg" id="lab-msg" role="alert"></p>
+            <p class="lab-hint">Tip: press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to visualize. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave the editor with the keyboard.</p>
+          </section>
+
+          <section class="stage-card">
+            <div id="stage" class="stage" tabindex="-1"></div>
+            <div class="legend" id="legend"></div>
+          </section>
+
+          <div class="dock">
+            <section class="explain" aria-live="polite" aria-atomic="true">
+              <div class="step-badge" id="step-badge"></div>
+              <p id="note"></p>
+            </section>
+
+            <section class="controls" aria-label="Playback controls">
+              <div class="buttons">
+                <button id="b-first" class="btn icon" type="button" aria-label="Go to start" title="Start (Home)"></button>
+                <button id="b-prev" class="btn icon" type="button" aria-label="Previous step" title="Previous step (Left arrow)"></button>
+                <button id="b-play" class="btn primary play" type="button" title="Play or pause (Space)"></button>
+                <button id="b-next" class="btn icon" type="button" aria-label="Next step" title="Next step (Right arrow)"></button>
+                <button id="b-last" class="btn icon" type="button" aria-label="Go to end" title="End (End)"></button>
+              </div>
+              <input id="scrub" class="scrub" type="range" min="0" max="0" value="0" aria-label="Step position" />
+              <label class="speed">Speed
+                <select id="speed" aria-label="Playback speed">
+                  <option value="0.5">0.5x slow</option>
+                  <option value="1" selected>1x</option>
+                  <option value="1.5">1.5x</option>
+                  <option value="2">2x</option>
+                  <option value="3">3x fast</option>
+                </select>
+              </label>
+            </section>
+          </div>
+
+          <section class="ideas">
+            <h2>Key ideas</h2>
+            <p class="lead" id="lead"></p>
+            <ul id="ideas"></ul>
+          </section>
+        </main>
+
+        <aside class="side">
+          <section class="panel code-panel">
+            <h2>Java code <span class="hint">the highlighted line is running now</span></h2>
+            <div id="code" role="region" aria-label="Java source code" tabindex="0"></div>
+          </section>
+          <section class="panel">
+            <h2>Variables</h2>
+            <div id="vars"></div>
+          </section>
+          <section class="panel">
+            <h2>Call stack <span class="hint">methods that are running</span></h2>
+            <div id="frames"></div>
+          </section>
+          <section class="panel">
+            <h2>Output</h2>
+            <pre id="out" class="out"></pre>
+          </section>
+        </aside>
+      </div>
+
+      <main id="page" class="page" hidden></main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span class="foot-brand"><svg class="logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><use href="#bc-logo" /></svg><span class="brand-name">Brain<b>Code</b></span></span>
+          <span>See how code thinks. Your code runs in your browser and is never uploaded.</span>
+          <nav aria-label="Footer">
+            <a href="#home">Home</a>
+            <a href="#bubble-sort">Lessons</a>
+            <a href="#lab">Run Java</a>
+            <a href="#guide">How to use</a>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
